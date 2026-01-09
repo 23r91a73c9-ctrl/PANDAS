@@ -1,0 +1,12 @@
+import pandas as pd
+from sklearn.impute import SimpleImputer
+data={'Age':[25,30,None,22,None,28],
+      'Salary':[50000,None,60000,52000,50000,None]
+      }
+df=pd.DataFrame(data)
+print("original data")
+print(df)
+imputer=SimpleImputer(strategy='mean')
+df_imputed=pd.DataFrame(imputer.fit_transform(df),columns=df.columns)
+print("\n data after mean imputation:")
+print(df_imputed)
